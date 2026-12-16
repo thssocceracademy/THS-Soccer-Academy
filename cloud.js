@@ -3,7 +3,7 @@
   "use strict";
   const config = window.ACADEMY_CONFIG;
   if (!config || !window.supabase) throw new Error("Academy cloud dependencies missing");
-  const client = window.supabase.createClient(config.url, config.publishableKey);
+  const client = window.supabase.createClient(config.url, config.publishableKey,{auth:{storage:AcademySession.storage}});
   async function profile() {
     const {data, error} = await client.auth.getUser();
     if (error || !data.user) throw new Error("Sign in required");
