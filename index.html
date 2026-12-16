@@ -303,5 +303,25 @@ async function academyStart(){const academyCrest=document.querySelector('img[alt
 .player-shell #bmCloudView input,.player-shell #bmCloudView select,.player-shell #bmCloudView textarea{border-radius:10px;border:1px solid #d9d3c8;padding:12px}
 .player-shell #bmCloudView button{border-radius:10px}
 @media(max-width:600px){.player-shell #academyContent{padding:12px!important}.player-shell #bmCloudView>.card{padding:16px!important}.player-shell #bmCloudView .training-hero{padding:18px!important}}
+`;style.textContent+=`
+body:has(.player-shell){background:radial-gradient(ellipse at 12% 20%,#50212c 0%,transparent 38%),radial-gradient(ellipse at 90% 75%,#392b23 0%,transparent 40%),repeating-linear-gradient(125deg,transparent 0 48px,#ffffff03 48px 49px),#19191d!important;background-attachment:fixed!important}
+#academyShell.player-shell{max-width:1440px!important;background:transparent!important}
+.player-shell #academyContent{background:transparent!important;max-width:1320px!important}
+.player-shell #bmCloudStatus{color:#c6b8b8!important}
+.player-shell #bmCloudView>.player27.athlete-home{background:transparent!important;padding:0!important;max-width:1200px!important}
+.player-shell .athlete-home>h2{color:#f7f2e8!important;letter-spacing:-.025em}
+.player-shell .athlete-home .home-hero{background:linear-gradient(115deg,#202025 0%,#42232e 48%,#a61932 100%)!important;box-shadow:0 18px 50px #0005}
+.player-shell .athlete-home .home-progress{background:linear-gradient(155deg,#343039,#242329)!important;color:#fff!important;border-color:#51444b!important;border-top-color:#c4a56a!important;box-shadow:0 10px 24px #0003}
+.player-shell .athlete-home .hp-icon{background:#a61932;color:white}
+.player-shell .athlete-home .hp-pct{color:#e5c88e}
+.player-shell .athlete-home .hp-value small{color:#c5b9bd}
+.player-shell .athlete-home .home-progress progress::-webkit-progress-bar{background:#514950}
+.player-shell .athlete-home .home-progress progress::-webkit-progress-value{background:#d8b879}
+.player-shell .athlete-home>.card{background:#29272d!important;color:#fff!important;border:1px solid #51444b!important}
+.player-shell .athlete-home>.card h2,.player-shell .athlete-home>.card h3{color:#f7f2e8!important}
+.player-shell .athlete-home>.card .grid>div{background:#39343c!important;color:#f7f2e8!important}
+.player-shell .athlete-home>.card .grid>div h2{color:#e4c78a!important}
+.player-shell #academyNav{border-radius:0 0 14px 14px;overflow:hidden}
+.player-shell #bmCloudView>.card{background:#fff!important}
 `;document.head.append(style);}if(n.role==='player'&&n.approval==='approved'&&['Boys','Girls'].includes(n.program)){let lastInteraction=Date.now();for(const event of ['pointerdown','keydown','touchstart','scroll'])window.addEventListener(event,()=>{lastInteraction=Date.now()},{passive:true,capture:true});const ping=()=>{if(document.visibilityState==='visible'&&Date.now()-lastInteraction<120000)c.rpc('academy_activity_ping').then(()=>{});};ping();setInterval(ping,30000);}status.textContent=n.name+' · '+(n.role==='head'?'Head coach':n.program)+' · Development preview';document.getElementById('academyNav').innerHTML=academyNav(n)+'<button id="academySignOut">Sign out</button>';document.getElementById('academyShell').addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b)academyRoute(b.dataset.route);});document.getElementById('academySignOut').onclick=async()=>{if(bmBusy)return;const z=await c.auth.signOut();if(z.error)status.textContent=z.error.message;else location.replace(location.pathname);};const readRoute=()=>{const mode=new URLSearchParams(location.search).get('cloud');try{return mode?'?cloud='+mode:decodeURIComponent(location.hash.slice(1));}catch{return '';}};window.addEventListener('popstate',()=>academyRoute(readRoute(),false));await academyRoute(readRoute(),false);}catch(e){status.textContent=e.message||'Unable to load Academy';host.innerHTML='<a href="player.html">Account</a>';}}
 academyStart();</script></body></html>
